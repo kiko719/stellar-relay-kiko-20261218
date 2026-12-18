@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stellar Relay — Chart the Constellation, Break the Rival Route</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stars" aria-hidden="true"></div>
+
+<header id="topbar">
+  <div class="brand"><span class="brand-star">✦</span> Stellar Relay</div>
+  <div class="pill" id="round-pill">Round 1</div>
+  <div class="pill" id="score-pill">★ Score 0</div>
+  <div class="pill" id="deck-pill">Your deck 24 · Nova 24</div>
+  <div class="spacer"></div>
+  <button id="sound-btn" class="ghost-btn" type="button">♪ Sound</button>
+  <button id="restart-btn" class="ghost-btn" type="button">↻ Restart</button>
+</header>
+
+<main id="table">
+  <section class="captain rival-panel" id="rival-panel">
+    <div class="avatar rival-avatar">☄</div>
+    <div class="captain-meta">
+      <div class="captain-name">Nova, Rival Cartographer</div>
+      <div class="captain-sub">open hand · read her route</div>
+      <div class="hull-bar"><div class="hull-fill rival-fill" id="rival-hull-fill"></div>
+        <span class="hull-text" id="rival-hull-text">♥ Hull 24 / 24</span></div>
+      <div class="captain-stats">
+        <span class="stat" id="rival-energy">✦ Starlight 3/3</span>
+        <span class="stat" id="rival-shield">⛨ Shield 0</span>
+        <span class="stat route-stat" id="rival-route-stat">Route 0 · next 1</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="rival-hand-wrap">
+    <div class="hand-label">NOVA'S HAND — FACE UP, PLAN AROUND HER FLARE</div>
+    <div id="rival-hand"></div>
+  </section>
+
+  <section id="chart">
+    <svg id="route-map" viewBox="0 0 760 250" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <defs>
+        <linearGradient id="your-line" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a5f3fc"/>
+        </linearGradient>
+        <linearGradient id="rival-line" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#f472b6"/><stop offset="1" stop-color="#fda4af"/>
+        </linearGradient>
+      </defs>
+      <g id="map-grid"></g>
+      <polyline id="rival-route-line" fill="none" stroke="url(#rival-line)" stroke-width="3"
+        stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+      <polyline id="your-route-line" fill="none" stroke="url(#your-line)" stroke-width="4"
+        stroke-linecap="round" stroke-linejoin="round"/>
+      <g id="rival-nodes"></g>
+      <g id="your-nodes"></g>
+    </svg>
+    <div class="chart-caption your-caption" id="your-route-caption">YOUR ROUTE — play the next rank to extend the chain</div>
+    <div class="chart-caption rival-caption" id="rival-route-caption">NOVA'S ROUTE</div>
+    <aside id="relay-log">
+      <div class="log-title">✦ RELAY LOG</div>
+      <p id="log-rule">Chain the next rank in sequence: <b>+2 strike</b> and your route grows.
+        A <b>Nebula</b> is wild. A <b>Flare</b> snaps Nova's route back to zero.</p>
+      <p id="log-last">The chart is blank. Light the first star.</p>
+    </aside>
+  </section>
+
+  <section class="captain your-panel" id="your-panel">
+    <div class="avatar your-avatar">🧭</div>
+    <div class="captain-meta">
+      <div class="captain-name">You, Relay Captain</div>
+      <div class="captain-sub">connect seven stars, or break her hull</div>
+      <div class="hull-bar"><div class="hull-fill your-fill" id="your-hull-fill"></div>
+        <span class="hull-text" id="your-hull-text">♥ Hull 24 / 24</span></div>
+      <div class="captain-stats">
+        <span class="stat" id="your-energy">✦ Starlight 3/3</span>
+        <span class="stat" id="your-shield">⛨ Shield 0</span>
+        <span class="stat route-stat" id="your-route-stat">Route 0 · next 1</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="your-hand-wrap">
+    <div id="your-hand" role="listbox" aria-label="Your hand"></div>
+    <div id="turn-box">
+      <button id="end-turn-btn" type="button">Relay &amp; End Turn <span>▶</span></button>
+      <div class="keys-hint">Click a card, press <b>1–7</b>, or <b>← →</b> + <b>Enter</b>.<br>
+        <b>E</b> relays &amp; ends the turn. <b>R</b> restarts.</div>
+    </div>
+  </section>
+</main>
+
+<div id="overlay" class="hidden">
+  <div id="overlay-card">
+    <div id="overlay-emblem">✦</div>
+    <h1 id="overlay-title">Stellar Relay</h1>
+    <p id="overlay-text"></p>
+    <div id="overlay-rules"></div>
+    <button id="overlay-btn" type="button">Chart the First Star</button>
+    <div class="keys-hint" id="overlay-hint">Keyboard and mouse · no downloads · one rival, one chart</div>
+  </div>
+</div>
+
+<script src="cards.js"></script>
+<script src="engine.js"></script>
+<script src="render.js"></script>
+</body>
+</html>
